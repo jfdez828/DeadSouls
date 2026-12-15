@@ -9,13 +9,16 @@
 ## 📂 Estructura del Repositorio
 El proyecto se encuentra organizado de la siguiente manera:
 ```text
-deadsouls/
+Deadsouls/
 ├── .gitignore
 ├── docs/
-│   └── Memoria_JorgeF.pdf       # Memoria técnica del proyecto
+│   └── Memoria_JorgeF.docx          # Documento de análisis v1.
 ├── src/
-│   └── Deadsouls.java           # Código fuente principal en Java
-└── README.md                    # Guía y presentación del proyecto
+│   ├── App.java                     # Clase principal: menú, flujo y lógica del juego
+│   └── util/
+│       ├── ColoresANSI.java         # Constantes de colores ANSI y estilos visuales
+│       └── LectorConsola.java       # Lectura y validación de entradas por consola
+└── README.md                        # Documentación actualizada de la versión 1.2
 ```
 ## 📝 Memoria del proyecto
 Puedes consultar la documentación detallada del desarrollo en la [Memoria del Proyecto (PDF)](docs/Memoria_JorgeF.pdf).

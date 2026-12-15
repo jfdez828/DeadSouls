@@ -1,7 +1,7 @@
 import java.util.Random;
 import java.util.Scanner;
 
-public class Deadsouls {
+public class App {
 
     // --- CONSTANTES DE COLORES ANSI ---
     public static final String ANSI_RESET = "\u001B[0m";
