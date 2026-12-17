@@ -9,7 +9,7 @@ public class LectorConsola {
     public static int leerEntero(Scanner scanner, String mensaje) {
         System.out.print(mensaje);
         while (!scanner.hasNextInt()) {
-            System.out.println(ColoresANSI.ANSI_RED + "Error: introduce un numero entero valido." + ColoresANSI.ANSI_RESET);
+            System.out.println(ColoresANSI.RED + "Error: introduce un numero entero valido." + ColoresANSI.RESET);
             scanner.next();
             System.out.print(mensaje);
         }
@@ -23,7 +23,7 @@ public class LectorConsola {
         do {
             valor = leerEntero(scanner, mensaje);
             if (valor < min || valor > max) {
-                System.out.println(ColoresANSI.ANSI_RED + "Error: el numero debe estar entre " + min + " y " + max + "." + ColoresANSI.ANSI_RESET);
+                System.out.println(ColoresANSI.RED + "Error: el numero debe estar entre " + min + " y " + max + "." + ColoresANSI.RESET);
             }
         } while (valor < min || valor > max);
         return valor;
@@ -32,7 +32,7 @@ public class LectorConsola {
     public static double leerDecimal(Scanner scanner, String mensaje) {
         System.out.print(mensaje);
         while (!scanner.hasNextDouble()) {
-            System.out.println(ColoresANSI.ANSI_RED + "Error: introduce un numero decimal valido." + ColoresANSI.ANSI_RESET);
+            System.out.println(ColoresANSI.RED + "Error: introduce un numero decimal valido." + ColoresANSI.RESET);
             scanner.next();
             System.out.print(mensaje);
         }
@@ -47,7 +47,7 @@ public class LectorConsola {
             System.out.print(mensaje);
             texto = scanner.nextLine().trim();
             if (texto.isEmpty()) {
-                System.out.println(ColoresANSI.ANSI_RED + "Error: el texto no puede estar vacio." + ColoresANSI.ANSI_RESET);
+                System.out.println(ColoresANSI.RED + "Error: el texto no puede estar vacio." + ColoresANSI.RESET);
             }
         } while (texto.isEmpty());
         return texto;
@@ -63,7 +63,7 @@ public class LectorConsola {
             if (respuesta.equals("n") || respuesta.equals("no")) {
                 return false;
             }
-            System.out.println(ColoresANSI.ANSI_RED + "Error: responde con 's' o 'n'." + ColoresANSI.ANSI_RESET);
+            System.out.println(ColoresANSI.RED + "Error: responde con 's' o 'n'." + ColoresANSI.RESET);
         }
     }
 }
