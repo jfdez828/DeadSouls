@@ -9,9 +9,9 @@ public class App {
         Scanner scanner = new Scanner(System.in);
         Random random = new Random();
 
-        final int enemigosParaBoss = 10;
+        final int ENEMIGOS_BOSS = 10;
 
-        // Variables sueltas del héroe
+        // Variables locales del héroe (sin variables globales)
         String nombreHeroe = "Aventurero";
         int vidaMaxima = 80;
         int ataqueHeroe = 10;
@@ -35,7 +35,6 @@ public class App {
         // --- SISTEMA DE CREACIÓN DE PERSONAJE ---
         nombreHeroe = pedirNombreHeroe(scanner, nombreHeroe);
 
-        // Reparto de puntos de estadísticas
         int[] statsCreadas = crearPersonaje(scanner, vidaMaxima, ataqueHeroe, defensaHeroe);
         vidaMaxima = statsCreadas[0];
         ataqueHeroe = statsCreadas[1];
@@ -50,52 +49,72 @@ public class App {
 
         // Bucle principal del juego
         while (jugando) {
-            mostrarMenu(enemigosDerrotados, enemigosParaBoss);
+            mostrarMenu(enemigosDerrotados, ENEMIGOS_BOSS);
             int opcion = LectorConsola.leerEntero(scanner, "Selecciona una opcion: ");
 
-            switch (opcion) {
-                case 1:
-                    // Devolvemos en un array: { seguirJugando, vidaMaxima, ataque, defensa, vidaActual, nivel, exp, expSig, monedas, vidas, enemigosDerrotados }
-                    int[] estadoTrasExplorar = explorarReino(scanner, random, nombreHeroe, vidaMaxima, ataqueHeroe, defensaHeroe, vidaActual, nivel, experiencia, expSiguienteNivel, monedas, vidasHeroe, enemigosDerrotados, enemigosParaBoss, inventario, enemigosNombres, enemigosVidaMax, enemigosAtaque);
-                    jugando = estadoTrasExplorar[0] == 1;
-                    vidaMaxima = estadoTrasExplorar[1];
-                    ataqueHeroe = estadoTrasExplorar[2];
-                    defensaHeroe = estadoTrasExplorar[3];
-                    vidaActual = estadoTrasExplorar[4];
-                    nivel = estadoTrasExplorar[5];
-                    experiencia = estadoTrasExplorar[6];
-                    expSiguienteNivel = estadoTrasExplorar[7];
-                    monedas = estadoTrasExplorar[8];
-                    vidasHeroe = estadoTrasExplorar[9];
-                    enemigosDerrotados = estadoTrasExplorar[10];
-                    break;
+            // { jugandoInt, vidaMaxima, ataque, defensa, vidaActual, nivel, exp, expSig, monedas, vidas, enemigosDerrotados }
+            int[] estado = ejecutarOpcion(opcion, scanner, random, nombreHeroe, vidaMaxima, ataqueHeroe, defensaHeroe, vidaActual, nivel, experiencia, expSiguienteNivel, monedas, vidasHeroe, enemigosDerrotados, ENEMIGOS_BOSS, inventario, enemigosNombres, enemigosVidaMax, enemigosAtaque);
 
-                case 2:
-                    consultarEstadisticas(nombreHeroe, vidasHeroe, nivel, experiencia, expSiguienteNivel, vidaActual, vidaMaxima, ataqueHeroe, defensaHeroe, monedas);
-                    break;
-
-                case 3:
-                    vidaActual = gestionarInventario(scanner, vidaActual, vidaMaxima, inventario);
-                    break;
-
-                case 4:
-                    int[] cambiosTienda = visitarTienda(scanner, monedas, ataqueHeroe, defensaHeroe, inventario);
-                    monedas = cambiosTienda[0];
-                    ataqueHeroe = cambiosTienda[1];
-                    defensaHeroe = cambiosTienda[2];
-                    break;
-
-                case 5:
-                    jugando = salirJuego(nombreHeroe);
-                    break;
-
-                default:
-                    System.out.println(ColoresANSI.RED + "Opcion no valida. Elige una opcion entre 1 y 5." + ColoresANSI.RESET);
-                    break;
-            }
+            jugando = estado[0] == 1;
+            vidaMaxima = estado[1];
+            ataqueHeroe = estado[2];
+            defensaHeroe = estado[3];
+            vidaActual = estado[4];
+            nivel = estado[5];
+            experiencia = estado[6];
+            expSiguienteNivel = estado[7];
+            monedas = estado[8];
+            vidasHeroe = estado[9];
+            enemigosDerrotados = estado[10];
         }
 
         scanner.close();
+    }
+
+    private static int[] ejecutarOpcion(int opcion, Scanner scanner, Random random, String nombreHeroe, int vidaMaxima, int ataqueHeroe, int defensaHeroe, int vidaActual, int nivel, int experiencia, int expSiguienteNivel, int monedas, int vidasHeroe, int enemigosDerrotados, int ENEMIGOS_BOSS, String[] inventario, String[] enemigosNombres, int[] enemigosVidaMax, int[] enemigosAtaque) {
+        int jugandoInt = 1;
+
+        switch (opcion) {
+            case 1:
+                int[] estadoTrasExplorar = explorarReino( scanner, random, nombreHeroe, vidaMaxima, ataqueHeroe, defensaHeroe, vidaActual, nivel, experiencia, expSiguienteNivel, monedas, vidasHeroe, enemigosDerrotados, ENEMIGOS_BOSS, inventario, enemigosNombres, enemigosVidaMax, enemigosAtaque);
+                jugandoInt = estadoTrasExplorar[0];
+                vidaMaxima = estadoTrasExplorar[1];
+                ataqueHeroe = estadoTrasExplorar[2];
+                defensaHeroe = estadoTrasExplorar[3];
+                vidaActual = estadoTrasExplorar[4];
+                nivel = estadoTrasExplorar[5];
+                experiencia = estadoTrasExplorar[6];
+                expSiguienteNivel = estadoTrasExplorar[7];
+                monedas = estadoTrasExplorar[8];
+                vidasHeroe = estadoTrasExplorar[9];
+                enemigosDerrotados = estadoTrasExplorar[10];
+                break;
+
+            case 2:
+                consultarEstadisticas(nombreHeroe, vidasHeroe, nivel, experiencia, expSiguienteNivel, vidaActual, vidaMaxima, ataqueHeroe, defensaHeroe, monedas);
+                break;
+
+            case 3:
+                vidaActual = gestionarInventario(scanner, vidaActual, vidaMaxima, inventario);
+                break;
+
+            case 4:
+                int[] cambiosTienda = visitarTienda(scanner, monedas, ataqueHeroe, defensaHeroe, inventario);
+                monedas = cambiosTienda[0];
+                ataqueHeroe = cambiosTienda[1];
+                defensaHeroe = cambiosTienda[2];
+                break;
+
+            case 5:
+                jugandoInt = salirJuego(nombreHeroe) ? 1 : 0;
+                break;
+
+            default:
+                System.out.println(ColoresANSI.RED + "Opcion no valida. Elige una opcion entre 1 y 5." + ColoresANSI.RESET);
+                break;
+        }
+
+        return new int[] {jugandoInt, vidaMaxima, ataqueHeroe, defensaHeroe, vidaActual, nivel, experiencia, expSiguienteNivel, monedas, vidasHeroe, enemigosDerrotados};
     }
 
     private static String pedirNombreHeroe(Scanner scanner, String nombreActual) {
@@ -157,16 +176,16 @@ public class App {
         return new int[] { vidaMaxima, ataqueHeroe, defensaHeroe };
     }
 
-    private static void mostrarMenu(int enemigosDerrotados, int enemigosParaBoss) {
+    private static void mostrarMenu(int enemigosDerrotados, int ENEMIGOS_BOSS) {
         System.out.println(ColoresANSI.CYAN + "\n--- MENU PRINCIPAL ---" + ColoresANSI.RESET);
-        System.out.println("1. Explorar el reino (" + enemigosDerrotados + "/" + enemigosParaBoss + " derrotados)");
+        System.out.println("1. Explorar el reino (" + enemigosDerrotados + "/" + ENEMIGOS_BOSS + " derrotados)");
         System.out.println("2. Consultar Estadisticas");
         System.out.println("3. Ver Inventario / Usar Objeto");
         System.out.println("4. Visitar la Tienda");
         System.out.println("5. Salir del juego");
     }
 
-    private static int[] explorarReino(Scanner scanner, Random random, String nombreHeroe, int vidaMaxima, int ataqueHeroe, int defensaHeroe, int vidaActual, int nivel, int experiencia, int expSiguienteNivel, int monedas, int vidasHeroe, int enemigosDerrotados, int enemigosParaBoss, String[] inventario, String[] enemigosNombres, int[] enemigosVidaMax, int[] enemigosAtaque) {
+    private static int[] explorarReino(Scanner scanner, Random random, String nombreHeroe, int vidaMaxima, int ataqueHeroe, int defensaHeroe, int vidaActual, int nivel, int experiencia, int expSiguienteNivel, int monedas, int vidasHeroe, int enemigosDerrotados, int ENEMIGOS_BOSS, String[] inventario, String[] enemigosNombres, int[] enemigosVidaMax, int[] enemigosAtaque) {
         int jugandoInt = 1;
 
         if (vidaActual <= 0) {
@@ -177,7 +196,7 @@ public class App {
             int enemigoAtaque;
             boolean esBoss = false;
 
-            if (enemigosDerrotados >= enemigosParaBoss) {
+            if (enemigosDerrotados >= ENEMIGOS_BOSS) {
                 esBoss = true;
                 enemigo = "EL SEÑOR DE LAS SOMBRAS (BOSS FINAL)";
                 enemigoVida = 180;
